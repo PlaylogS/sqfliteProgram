@@ -15,4 +15,9 @@ class CitaRepository {
       return Cita.fromMap(maps[i]);
     });
   }
+
+  Future<int> deleteCita(int id) async {
+    final db = await dbHelper.database;
+    return await db.delete('citas', where: 'id = ?', whereArgs: [id]);
+  }
 }

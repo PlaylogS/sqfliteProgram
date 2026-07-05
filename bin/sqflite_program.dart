@@ -9,6 +9,10 @@ Future<void> main() async {
   sqfliteFfiInit();
   databaseFactory = databaseFactoryFfi;
 
+  final opcion = menuCitas();
+  print('Opción seleccionada: $opcion');
+  if (opcion == 4) exit(0);
+
   print('=== Formulario de citas ===');
   final nombre = _readNonEmpty('Nombre');
   final fechaCita = _readDate('Fecha de la cita (YYYY-MM-DD HH:MM)');
@@ -23,6 +27,25 @@ Future<void> main() async {
   print('\n=== Citas almacenadas ===');
   for (final c in citas) {
     print('ID: ${c.id} | Nombre: ${c.nombre} | Fecha: ${c.fechaCita}');
+  }
+}
+
+int menuCitas() {
+  while (true) {
+    print('Selecciona una opción:');
+    print('1. Crear cita');
+    print('2. Listar citas');
+    print('3. Borrar cita');
+    print('4. Salir');
+    stdout.write('Opción: ');
+    final input = stdin.readLineSync()?.trim();
+    if (input != null && input.isNotEmpty) {
+      final opcion = int.tryParse(input);
+      if (opcion != null && opcion >= 1 && opcion <= 4) {
+        return opcion;
+      }
+    }
+    print('Por favor ingresa un número válido entre 1 y 4.');
   }
 }
 
